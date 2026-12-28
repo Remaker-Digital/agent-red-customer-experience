@@ -371,9 +371,10 @@ class TestSpec0571DocLinksResolve:
         docs_site = ROOT / "docs-site"
         assert docs_site.exists(), "docs-site directory must exist"
 
-    def test_docs_site_has_content(self):
-        docs_files = list((ROOT / "docs-site").rglob("*.md"))
-        assert len(docs_files) >= 5, f"docs-site must have 5+ markdown files, found {len(docs_files)}"
+    def test_docs_site_links_to_the_published_guide(self):
+        """The tooltips link to the guide at agentredcx.com/docs/, and so does the one page here."""
+        page = ROOT / "docs-site" / "docs" / "intro.md"
+        assert "https://agentredcx.com/docs/" in page.read_text(encoding="utf-8")
 
 
 # ─────────────────────────────────────────────────────────────

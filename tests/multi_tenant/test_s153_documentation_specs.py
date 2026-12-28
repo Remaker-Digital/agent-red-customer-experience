@@ -22,29 +22,20 @@ ADMIN = ROOT / "admin"
 
 
 # ─────────────────────────────────────────────────────────────
-# SPEC-0275 / SPEC-0601: agentredcx.com updated with features
+# SPEC-0275 / SPEC-0601: the guide is published at agentredcx.com/docs/
 # ─────────────────────────────────────────────────────────────
-class TestSpec0275DocSiteUpdated:
-    """Documentation site shall be updated with feature details."""
+class TestSpec0275GuideLink:
+    """The guide is not copied into this repository. One page links to it."""
 
     def test_docs_site_directory_exists(self):
         assert DOCS_SITE.exists(), "docs-site/ directory must exist"
 
-    def test_docs_site_has_docs_content(self):
+    def test_the_only_docs_page_links_to_the_published_guide(self):
         docs_dir = DOCS_SITE / "docs"
-        assert docs_dir.exists(), "docs-site/docs/ must exist"
-        md_files = list(docs_dir.rglob("*.md"))
-        assert len(md_files) >= 5, f"Must have 5+ doc pages, found {len(md_files)}"
-
-    def test_docs_has_admin_guide(self):
-        """Documentation site should have admin guide content."""
-        found = False
-        for f in DOCS_SITE.rglob("*.md"):
-            content = f.read_text(encoding="utf-8", errors="ignore")
-            if "admin" in content.lower() and ("guide" in content.lower() or "configuration" in content.lower()):
-                found = True
-                break
-        assert found, "docs-site must have admin guide content"
+        pages = sorted(p.relative_to(docs_dir).as_posix() for p in docs_dir.rglob("*") if p.is_file())
+        assert pages == ["intro.md"], f"The guide lives at agentredcx.com/docs/, found copied pages: {pages}"
+        text = (docs_dir / "intro.md").read_text(encoding="utf-8")
+        assert "The guide for Agent Red is at https://agentredcx.com/docs/." in text.splitlines()
 
 
 # ─────────────────────────────────────────────────────────────
@@ -61,24 +52,6 @@ class TestSpec0433WikiGraphicalContent:
         if wiki_path.exists():
             md_files = list(wiki_path.rglob("*.md"))
             assert len(md_files) >= 1, "Wiki must have markdown files"
-
-    def test_docs_contain_tables_or_diagrams(self):
-        """Documentation should use tables or diagrams for clarity."""
-        found_table = False
-        found_diagram = False
-        for d in [DOCS_SITE, WIKI, ROOT / "docs"]:
-            if not d.exists():
-                continue
-            for f in d.rglob("*.md"):
-                try:
-                    content = f.read_text(encoding="utf-8", errors="ignore")
-                    if "|" in content and "---" in content:
-                        found_table = True
-                    if "```mermaid" in content or "flowchart" in content.lower() or "sequenceDiagram" in content:
-                        found_diagram = True
-                except Exception:
-                    pass
-        assert found_table or found_diagram, "Documentation must use tables or diagrams"
 
 
 # ─────────────────────────────────────────────────────────────
@@ -144,30 +117,6 @@ class TestSpec0676DocsFooterColor:
 
 
 # ─────────────────────────────────────────────────────────────
-# SPEC-0677: Detailed guidance on every admin input
-# ─────────────────────────────────────────────────────────────
-class TestSpec0677DetailedAdminGuidance:
-    """Public docs must offer detailed guidance on admin inputs."""
-
-    def test_docs_have_multiple_sections(self):
-        """Documentation must cover multiple admin topics."""
-        topics = set()
-        for f in DOCS_SITE.rglob("*.md"):
-            name = f.stem.lower()
-            if any(t in name for t in ["billing", "config", "widget", "team", "inbox", "knowledge", "dashboard", "integration"]):
-                topics.add(name)
-        # At least some admin topics should be documented
-        if not topics:
-            # Check content for topic mentions
-            for f in DOCS_SITE.rglob("*.md"):
-                content = f.read_text(encoding="utf-8", errors="ignore").lower()
-                for t in ["configuration", "billing", "widget", "dashboard"]:
-                    if t in content:
-                        topics.add(t)
-        assert len(topics) >= 2, f"Docs must cover 2+ admin topics, found {topics}"
-
-
-# ─────────────────────────────────────────────────────────────
 # SPEC-0802: Documentation quality framework
 # ─────────────────────────────────────────────────────────────
 class TestSpec0802DocQualityFramework:
@@ -179,50 +128,6 @@ class TestSpec0802DocQualityFramework:
                   list(DOCS_SITE.rglob("package.json")) + \
                   list(DOCS_SITE.rglob("mkdocs.yml"))
         assert len(configs) >= 1, "Docs site must have build configuration"
-
-
-# ─────────────────────────────────────────────────────────────
-# SPEC-0803: Mermaid diagrams in documentation
-# ─────────────────────────────────────────────────────────────
-class TestSpec0803MermaidDiagrams:
-    """Mermaid diagrams consistently used in documentation."""
-
-    def test_project_has_mermaid_diagrams(self):
-        """Project documentation should include Mermaid diagrams."""
-        found = False
-        for d in [DOCS_SITE, WIKI, ROOT / "docs"]:
-            if not d.exists():
-                continue
-            for f in d.rglob("*.md"):
-                try:
-                    if "```mermaid" in f.read_text(encoding="utf-8", errors="ignore"):
-                        found = True
-                        break
-                except Exception:
-                    pass
-            if found:
-                break
-        assert found, "Documentation must include Mermaid diagrams"
-
-
-# ─────────────────────────────────────────────────────────────
-# SPEC-0856 / SPEC-0870: Diataxis documentation framework
-# ─────────────────────────────────────────────────────────────
-class TestSpec0856DiataxisFramework:
-    """Documentation shall use Diataxis framework structure."""
-
-    def test_docs_have_structured_sections(self):
-        """Docs should have structured content (tutorials, how-to, reference, explanation)."""
-        found = False
-        for f in DOCS_SITE.rglob("*.md"):
-            content = f.read_text(encoding="utf-8", errors="ignore").lower()
-            # Diataxis categories: tutorials, how-to guides, reference, explanation
-            hits = sum(1 for term in ["guide", "tutorial", "reference", "how to", "getting started"]
-                       if term in content)
-            if hits >= 1:
-                found = True
-                break
-        assert found, "Documentation must have Diataxis-style structured content"
 
 
 # ─────────────────────────────────────────────────────────────

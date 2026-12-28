@@ -5,7 +5,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Agent Red Customer Experience',
-  tagline: 'AI-powered customer service that remembers every shopper',
+  tagline: 'AI customer service for your website',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -77,55 +77,11 @@ const config = {
             position: 'left',
             label: 'Documentation',
           },
-          {
-            to: '/docs/changelog',
-            label: 'Changelog',
-            position: 'left',
-          },
-          {
-            to: '/docs/integrations/shopify',
-            label: 'Get Started with Shopify',
-            position: 'right',
-          },
         ],
       },
       footer: {
         style: 'dark',
         links: [
-          {
-            title: 'Documentation',
-            items: [
-              {
-                label: 'Getting started',
-                to: '/docs/getting-started/overview',
-              },
-              {
-                label: 'Admin guide',
-                to: '/docs/admin-guide',
-              },
-              {
-                label: 'Shopify integration',
-                to: '/docs/integrations/shopify',
-              },
-              {
-                label: 'Billing',
-                to: '/docs/billing/billable-conversation-spec',
-              },
-            ],
-          },
-          {
-            title: 'Product',
-            items: [
-              {
-                label: 'Changelog',
-                to: '/docs/changelog',
-              },
-              {
-                label: 'Get Started with Shopify',
-                to: '/docs/integrations/shopify',
-              },
-            ],
-          },
           {
             title: 'Legal',
             items: [
@@ -135,7 +91,7 @@ const config = {
               },
               {
                 label: 'Terms of service',
-                to: '/docs/legal/terms',
+                href: 'https://www.iubenda.com/terms-and-conditions/51316355',
               },
             ],
           },
