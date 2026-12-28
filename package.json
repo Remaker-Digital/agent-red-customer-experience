@@ -3,7 +3,7 @@
   "license": "MIT",
   "version": "2.0.24",
   "private": true,
-  "description": "Agent Red Customer Experience - Shopify App",
+  "description": "Agent Red Customer Experience",
   "scripts": {
     "shopify": "shopify",
     "deploy": "shopify app deploy",

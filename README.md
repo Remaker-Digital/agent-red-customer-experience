@@ -1,6 +1,6 @@
 # Agent Red Customer Experience
 
-Agent Red Customer Experience automates support conversations for e-commerce stores. The hosted service is in a closed beta.
+Agent Red Customer Experience answers visitors on a website and brings in the team when a person is needed. Agent Red is live, with a free trial. Paid plans follow.
 
 Copyright (c) 2026 Michael Palmeter
 SPDX-License-Identifier: MIT
@@ -9,9 +9,11 @@ This project is licensed under the [MIT License](LICENSE).
 
 For licensing inquiries, email support@remakerdigital.com.
 
-Access to the hosted service is by request at the same address. There is no self-serve sign-up. Prices shown in the docs are planned and are not on offer yet.
+Start a free trial at https://www.agentredcx.ai/.
 
-The closed beta runs seven core roles in one gateway process: intent classification, knowledge retrieval, response generation, a critic, escalation, analytics, and a co-pilot for staff.
+The guide for Agent Red is at https://agentredcx.com/docs/.
+
+This snapshot runs seven core roles in one gateway process: intent classification, knowledge retrieval, response generation, a critic, escalation, analytics, and a co-pilot for staff.
 
 The public source repository is [Remaker-Digital/agent-red-customer-experience](https://github.com/Remaker-Digital/agent-red-customer-experience).
 
