@@ -63,7 +63,7 @@ GitHub Actions runs on every push to `main` and on every pull request:
 - Ruff, blocking on rules E and F, for `src` and `tests`
 - Bandit on `src`
 - Semgrep, using the Python, security-audit, and secrets rulesets
-- pip-audit, with the one recorded waiver `PYSEC-2026-3740`
+- pip-audit, with the two recorded waivers `PYSEC-2026-3740` and `CVE-2026-137940`
 - The docs site build, markdown lint, and link check
 
 These checks do not commit corrections. Before you publish a change, run `ruff check --fix src tests` and `ruff format src tests` locally. The private release pipeline is not in this repository.

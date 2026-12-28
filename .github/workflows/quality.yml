@@ -70,7 +70,9 @@ jobs:
           python -m pip install --upgrade "pip>=26.1,<27"
           pip install -r requirements.txt
           pip install pip-audit
-          pip-audit --ignore-vuln PYSEC-2026-3740
+          # CVE-2026-137940 (pillow 13.0.0, ImageMath) has no fixed release.
+          # The product never uses ImageMath. Remove this when a fix exists.
+          pip-audit --ignore-vuln PYSEC-2026-3740 --ignore-vuln CVE-2026-137940
 
   docs:
     name: Docs
